@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Tokens de la plataforma.
+  Acero claro de planta y tinta pizarra; el único color fuerte es el de las piezas.
+  Paleta de piezas validada (dataviz) en claro sobre #ffffff y en oscuro sobre #1c2228.
+*/
+:root {
+  --plano: #edf0f2;          /* fondo de página */
+  --superficie: #ffffff;     /* paneles y gráficas */
+  --superficie-2: #f5f7f8;   /* hover, filas alternas */
+  --tinta: #16202a;
+  --tinta-2: #56636e;
+  --tinta-3: #7d8a95;
+  --filete: #dce1e5;         /* bordes finos */
+  --grilla: #e7ebee;
+  --eje: #c2c8cd;
+  --faja: #20262b;           /* marco del video */
+
+  --bien: #0aac23;   --bien-texto: #006c10;
+  --aviso: #fbb315;
+  --serio: #f18a59;
+  --critico: #dc3c3d;
+
+  --background: var(--plano);
+  --foreground: var(--tinta);
+  --card: var(--superficie);
+  --card-foreground: var(--tinta);
+  --popover: var(--superficie);
+  --popover-foreground: var(--tinta);
+  --primary: var(--tinta);
+  --primary-foreground: #ffffff;
+  --secondary: #e3e8eb;
+  --secondary-foreground: var(--tinta);
+  --muted: var(--superficie-2);
+  --muted-foreground: var(--tinta-2);
+  --accent: var(--superficie-2);
+  --accent-foreground: var(--tinta);
+  --destructive: #c42f30;
+  --border: var(--filete);
+  --input: #cfd6db;
+  --ring: #16202a;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --plano: #12171b;
+  --superficie: #1c2228;
+  --superficie-2: #232a31;
+  --tinta: #e8ecef;
+  --tinta-2: #9aa5ae;
+  --tinta-3: #77828c;
+  --filete: #2d353c;
+  --grilla: #2a3138;
+  --eje: #48525a;
+  --faja: #0d1013;
+  --bien-texto: #53c556;
+
+  --primary-foreground: #12171b;
+  --secondary: #2a3239;
+  --input: #3a434b;
+  --ring: #e8ecef;
+  --destructive: #eb6263;
+}
+
+@theme inline {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+
+  --color-plano: var(--plano);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-tinta: var(--tinta);
+  --color-tinta-2: var(--tinta-2);
+  --color-tinta-3: var(--tinta-3);
+  --color-filete: var(--filete);
+  --color-grilla: var(--grilla);
+  --color-faja: var(--faja);
+  --color-bien: var(--bien);
+  --color-bien-texto: var(--bien-texto);
+  --color-aviso: var(--aviso);
+  --color-serio: var(--serio);
+  --color-critico: var(--critico);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Ancho expandido de Archivo para cifras y títulos: la "voz" de la plataforma. */
+  .ancho { font-stretch: 118%; }
+  .ancho-max { font-stretch: 125%; }
+  .cifras { font-variant-numeric: tabular-nums; }
+  .panel {
+    background: var(--superficie);
+    border: 1px solid var(--filete);
+    border-radius: 0.75rem;
+  }
+}
+
+@keyframes destello {
+  from { background-color: color-mix(in oklab, var(--pieza) 22%, transparent); }
+  to { background-color: transparent; }
+}
+.destello { animation: destello 900ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .destello { animation: none; }
+}

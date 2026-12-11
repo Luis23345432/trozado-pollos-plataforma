@@ -1,0 +1,71 @@
+# Desarrollo: `docker compose up -d db` levanta solo la base de datos.
+# Todo junto (API, visión y web en contenedores): `docker compose --profile completo up -d --build`.
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-trozado}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?define POSTGRES_PASSWORD en .env}
+      POSTGRES_DB: ${POSTGRES_DB:-trozado}
+      TZ: UTC
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - datos_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-trozado} -d ${POSTGRES_DB:-trozado}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    profiles: [completo]
+    build: ./api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-trozado}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-trozado}
+      SAP_SALIDA_DIR: /salidas/sap
+    volumes:
+      - salidas:/salidas
+    depends_on:
+      db:
+        condition: service_healthy
+
+  vision:
+    profiles: [completo]
+    build: ./vision
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      API_URL: http://api:8000
+      MODELO_PATH: /recursos/modelos/best.pt
+      FAJA_DIR: /recursos/faja/images/test
+      VIDEO_HOST: 0.0.0.0
+    volumes:
+      - ./vision/recursos:/recursos:ro
+    depends_on:
+      - api
+    # En la PC de planta con GPU NVIDIA (requiere NVIDIA Container Toolkit), descomenta:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  web:
+    profiles: [completo]
+    build: ./web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+      - vision
+
+volumes:
+  datos_db:
+  salidas:

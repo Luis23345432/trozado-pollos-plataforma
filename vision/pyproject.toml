@@ -1,0 +1,24 @@
+[project]
+name = "trozado-vision"
+version = "0.1.0"
+description = "Servicio de visión: detecta, sigue y cuenta piezas de pollo en la faja"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "numpy>=2.0",
+    "opencv-python-headless>=4.10",
+    "httpx>=0.28",
+    "pydantic-settings>=2.6",
+]
+
+[project.optional-dependencies]
+# El detector YOLO necesita Ultralytics (instala PyTorch). Sin él funciona el detector "etiquetas".
+yolo = ["ultralytics>=8.4,<8.5", "lap>=0.5"]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
