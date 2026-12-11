@@ -12,10 +12,8 @@ La plataforma se instala en una PC de la planta, en la red local, con Docker Com
 ## Instalación
 
 ```bash
-git clone <este repositorio> && cd trozado-pollos-plataforma
-cp .env.example .env              # cambia todas las claves
-mkdir -p vision/recursos/modelos
-cp best.pt vision/recursos/modelos/best.pt
+gh repo clone Luis23345432/trozado-pollos-plataforma && cd trozado-pollos-plataforma
+./scripts/preparar.sh             # .env con claves nuevas, modelo y faja simulada
 docker compose --profile completo up -d --build
 ```
 

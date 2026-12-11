@@ -11,6 +11,13 @@ Cómo correr la plataforma completa en una laptop, sin cámara, con la faja simu
 ## 1. Configuración
 
 ```bash
+./scripts/preparar.sh
+```
+
+Crea `.env` con claves aleatorias, descarga el modelo v1 y las fotos de la faja simulada. Si
+prefieres hacerlo a mano:
+
+```bash
 cp .env.example .env
 ```
 
@@ -37,7 +44,7 @@ API queda en http://localhost:8000/docs.
 
 ## 3. Modelo y faja simulada
 
-El servicio de visión necesita:
+Si corriste `preparar.sh`, ya están. Si no, el servicio de visión necesita:
 
 - **Los pesos del modelo.** Descarga `best.pt` del
   [Release v1](https://github.com/Luis23345432/trozado-pollos/releases/tag/v1) y déjalo en
@@ -46,7 +53,8 @@ El servicio de visión necesita:
   pasar las fotos del split de prueba del dataset (`images/test` y su carpeta `labels/test`) de
   izquierda a derecha, como piezas sobre una faja. El dataset se arma con los scripts del
   [repo del modelo](https://github.com/Luis23345432/trozado-pollos/blob/main/docs/replicar.md).
-  Pon la ruta de `images/test` en `FAJA_DIR`.
+  Pon la ruta de `images/test` en `FAJA_DIR`. También están empaquetadas en el release
+  `recursos-v1` de este repositorio.
 
 ```bash
 cd vision

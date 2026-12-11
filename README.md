@@ -40,25 +40,47 @@ flowchart LR
 
 Más detalle en [docs/arquitectura.md](docs/arquitectura.md).
 
-## Empezar
+## Probarlo
 
-Requisitos: Docker, [uv](https://docs.astral.sh/uv/) y Node.js 22 o superior.
-
-```bash
-cp .env.example .env                  # y cambia las claves
-docker compose up -d db               # PostgreSQL
-cd api && uv sync && uv run alembic upgrade head && uv run uvicorn app.main:app --reload
-```
-
-En otras dos terminales:
+Necesitas [Docker Desktop](https://www.docker.com/products/docker-desktop/) abierto y
+[GitHub CLI](https://cli.github.com/) con sesión iniciada (`gh auth login`), porque el
+repositorio es privado. En Windows, corre los comandos en Git Bash o WSL.
 
 ```bash
-cd vision && uv sync --extra yolo && uv run python -m vision
-cd web && npm install && npm run dev  # http://localhost:5173
+gh repo clone Luis23345432/trozado-pollos-plataforma
+cd trozado-pollos-plataforma
+./scripts/preparar.sh                          # .env con claves, modelo y fotos de la faja simulada
+docker compose --profile completo up -d --build
 ```
 
-Los pasos completos, incluidos el modelo y la faja simulada, están en
-[docs/desarrollo.md](docs/desarrollo.md).
+Abre **http://localhost:8080**. En vivo e Histórico se ven sin sesión. Para Configuración, entra
+con el usuario `admin` y la contraseña que mostró `preparar.sh` (también está en `.env`, en
+`ADMIN_CLAVE`).
+
+- La primera vez tarda unos minutos, porque descarga PyTorch.
+- Dentro de Docker en una Mac el modelo no usa la GPU y el video va a unos 7 cuadros por segundo.
+  Para verlo fluido, corre los servicios sin Docker: [docs/desarrollo.md](docs/desarrollo.md).
+- Para ver el histórico con datos:
+  `docker compose exec api uv run --no-dev python -m app.cli datos-demo --dias 30`.
+- Para apagar todo: `docker compose --profile completo down`. Los datos se conservan.
+
+### Probar con la cámara del celular
+
+En **Configuración → Cámara → Fuente de video**:
+
+- **Android**, con la app *IP Webcam* y en el mismo Wi-Fi: `http://<ip-del-celular>:8080/video`.
+- **iPhone con Mac** (Cámara de Continuidad, sin Docker): `1`. Si sale la cámara de la Mac, prueba `0`.
+
+Guarda y reinicia el servicio de visión (`docker compose restart vision`). Para volver a la faja
+simulada, escribe `faja_simulada`.
+
+### Si algo falla
+
+| Mensaje | Causa y solución |
+|---|---|
+| `address already in use` o `port is already allocated` | Otra copia de la plataforma ya está corriendo. Apágala antes de levantar esta. |
+| `define POSTGRES_PASSWORD en .env` | Falta el `.env`: corre `./scripts/preparar.sh`. |
+| El punto de la cámara está rojo | El servicio de visión no recibe video. Revisa con `docker compose logs vision`. |
 
 ## Documentación
 
