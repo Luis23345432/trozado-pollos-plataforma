@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
@@ -99,9 +100,12 @@ export function Marco() {
                   {usuario.nombre}
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-52">
-                  <DropdownMenuLabel className="font-normal text-tinta-2">
-                    {usuario.usuario}, {ROLES[usuario.rol].toLowerCase()}
-                  </DropdownMenuLabel>
+                  {/* En Base UI la etiqueta debe ir dentro de un grupo, o el menú falla al abrirse. */}
+                  <DropdownMenuGroup>
+                    <DropdownMenuLabel className="font-normal text-tinta-2">
+                      {usuario.usuario}, {ROLES[usuario.rol].toLowerCase()}
+                    </DropdownMenuLabel>
+                  </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
                     onClick={async () => {

@@ -7,6 +7,7 @@ import { Toaster } from '@/components/ui/sonner'
 import { ProveedorApp, useApp } from '@/lib/contexto'
 import { aplicarTema, type Tema } from '@/lib/tema'
 import { Marco } from '@/components/Marco'
+import { ErrorPantalla } from '@/components/ErrorPantalla'
 import { EnVivo } from '@/paginas/EnVivo'
 import { Historico } from '@/paginas/Historico'
 import { DetalleBatch } from '@/paginas/DetalleBatch'
@@ -28,30 +29,32 @@ function SoloAdmin({ children }: { children: React.ReactNode }) {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <QueryClientProvider client={cliente}>
-      <BrowserRouter>
-        <ProveedorApp>
-          <TooltipProvider>
-            <Routes>
-              <Route element={<Marco />}>
-                <Route index element={<EnVivo />} />
-                <Route path="historico" element={<Historico />} />
-                <Route path="batches/:id" element={<DetalleBatch />} />
-                <Route
-                  path="configuracion"
-                  element={
-                    <SoloAdmin>
-                      <Configuracion />
-                    </SoloAdmin>
-                  }
-                />
-              </Route>
-              <Route path="ingresar" element={<Ingresar />} />
-            </Routes>
-            <Toaster position="bottom-right" />
-          </TooltipProvider>
-        </ProveedorApp>
-      </BrowserRouter>
-    </QueryClientProvider>
+    <ErrorPantalla>
+      <QueryClientProvider client={cliente}>
+        <BrowserRouter>
+          <ProveedorApp>
+            <TooltipProvider>
+              <Routes>
+                <Route element={<Marco />}>
+                  <Route index element={<EnVivo />} />
+                  <Route path="historico" element={<Historico />} />
+                  <Route path="batches/:id" element={<DetalleBatch />} />
+                  <Route
+                    path="configuracion"
+                    element={
+                      <SoloAdmin>
+                        <Configuracion />
+                      </SoloAdmin>
+                    }
+                  />
+                </Route>
+                <Route path="ingresar" element={<Ingresar />} />
+              </Routes>
+              <Toaster position="bottom-right" />
+            </TooltipProvider>
+          </ProveedorApp>
+        </BrowserRouter>
+      </QueryClientProvider>
+    </ErrorPantalla>
   </StrictMode>,
 )
